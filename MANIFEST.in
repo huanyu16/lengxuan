@@ -1,0 +1,4 @@
+include README.zh-CN.md
+include examples/observatory.json
+include benchmarks/README.md benchmarks/expected.json benchmarks/reader.md benchmarks/reader_scores.py benchmarks/reader_votes.csv benchmarks/replay.py benchmarks/retrieval.md
+include tests/test_api.py tests/test_retrieval.py tests/test_selection.py

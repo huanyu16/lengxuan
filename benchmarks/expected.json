@@ -1,0 +1,41 @@
+{
+  "groups": {
+    "answerable": {
+      "complete": 379,
+      "delivered_marks": 739,
+      "marked_turns": 832,
+      "questions": 470,
+      "scorable": 438
+    },
+    "multi_session": {
+      "complete": 99,
+      "delivered_marks": 275,
+      "marked_turns": 297,
+      "questions": 121,
+      "scorable": 111
+    },
+    "multiple_references": {
+      "complete": 215,
+      "delivered_marks": 559,
+      "marked_turns": 646,
+      "questions": 300,
+      "scorable": 268
+    },
+    "spans_a_day": {
+      "complete": 166,
+      "delivered_marks": 413,
+      "marked_turns": 437,
+      "questions": 201,
+      "scorable": 180
+    }
+  },
+  "receipt_sha256": "ede7c6531b29a1ed55ab35e242b8fead1368723bef158e5d4bb2d3dc030a6681",
+  "totals": {
+    "abstentions": 30,
+    "history_tokens": 2099610,
+    "old_history_tokens": 2152022,
+    "questions": 500,
+    "removed_turns": 2348,
+    "visible_sessions": 22389
+  }
+}

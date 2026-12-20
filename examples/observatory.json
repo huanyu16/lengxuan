@@ -1,0 +1,120 @@
+{
+  "question": "Where should visitors stand and what is the telescope workshop backup date?",
+  "at": "2026-06-10T18:00:00+08:00",
+  "sessions": [
+    {
+      "id": "s1",
+      "at": "2026-06-01T09:00:00Z",
+      "turns": [
+        {
+          "id": "u1",
+          "at": "2026-06-01T09:00:10Z",
+          "role": "user",
+          "text": "Keep all visitors on the north terrace."
+        },
+        {
+          "id": "a1",
+          "at": "2026-06-01T09:02:20Z",
+          "role": "assistant",
+          "text": "The group meets beside the observatory."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "at": "2026-06-02T09:00:00Z",
+      "turns": [
+        {
+          "id": "u2",
+          "at": "2026-06-02T09:00:10Z",
+          "role": "user",
+          "text": "Order printed maps."
+        },
+        {
+          "id": "a2",
+          "at": "2026-06-02T09:02:20Z",
+          "role": "assistant",
+          "text": "The maps are ready."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "at": "2026-06-03T09:00:00Z",
+      "turns": [
+        {
+          "id": "u3",
+          "at": "2026-06-03T09:00:10Z",
+          "role": "user",
+          "text": "Bring a weather cover."
+        },
+        {
+          "id": "a3",
+          "at": "2026-06-03T09:02:20Z",
+          "role": "assistant",
+          "text": "One blue cover is available."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "at": "2026-06-04T09:00:00Z",
+      "turns": [
+        {
+          "id": "u4",
+          "at": "2026-06-04T09:00:10Z",
+          "role": "user",
+          "text": "Use red lights after dark."
+        },
+        {
+          "id": "a4",
+          "at": "2026-06-04T09:02:20Z",
+          "role": "assistant",
+          "text": "Three lanterns are available."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "at": "2026-06-05T09:00:00Z",
+      "turns": [
+        {
+          "id": "u5",
+          "at": "2026-06-05T09:00:10Z",
+          "role": "user",
+          "text": "Check the forecast."
+        },
+        {
+          "id": "a5",
+          "at": "2026-06-05T09:02:20Z",
+          "role": "assistant",
+          "text": "The afternoon will be cloudy."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "at": "2026-06-06T09:00:00Z",
+      "turns": [
+        {
+          "id": "u6",
+          "at": "2026-06-06T09:00:10Z",
+          "role": "user",
+          "text": "What is the backup date?"
+        },
+        {
+          "id": "a6",
+          "at": "2026-06-06T09:02:20Z",
+          "role": "assistant",
+          "text": "The telescope workshop backup date is June 19."
+        },
+        {
+          "id": "future",
+          "at": "2026-06-10T11:00:00Z",
+          "role": "user",
+          "text": "Later revision unavailable at the cutoff."
+        }
+      ]
+    }
+  ]
+}
