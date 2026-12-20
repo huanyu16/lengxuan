@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lengxuan"
-version = "0.1.0"
+version = "0.1.1"
 description = "Time-aware, token-budgeted context selection across conversation histories"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,7 +15,7 @@ keywords = ["retrieval", "context-engineering", "memory", "longmemeval"]
 dependencies = ["tiktoken>=0.9,<1"]
 
 [project.optional-dependencies]
-e5 = ["numpy>=1.26", "onnxruntime>=1.17", "tokenizers>=0.15"]
+e5 = ["numpy>=1.26", "onnxruntime>=1.17", "tokenizers>=0.15,<0.24"]
 
 [project.urls]
 Repository = "https://github.com/huanyu16/lengxuan"

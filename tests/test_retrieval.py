@@ -2,9 +2,11 @@
 
 import unittest
 from copy import deepcopy
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from lengxuan.e5 import _configure
 from lengxuan.retrieval import _channels, _fusion, load_e5, rank_sessions
 
 
@@ -13,6 +15,18 @@ def card(*turns):
 
 
 class RetrievalTests(unittest.TestCase):
+    @unittest.skipUnless(find_spec("tokenizers"), "Optional E5 dependencies are absent")
+    def test_e5_tokenizer_contract(self):
+        from tokenizers import Tokenizer, models, pre_tokenizers
+
+        tokenizer = Tokenizer(models.WordLevel({"x": 0, "<pad>": 1, "?": 2}, unk_token="?"))
+        tokenizer.pre_tokenizer = pre_tokenizers.Whitespace()
+        _configure(tokenizer)
+        short, long = tokenizer.encode_batch(["x", "x " * 140])
+        self.assertEqual(short.ids, [0] + [1] * 127)
+        self.assertEqual(short.attention_mask, [1] + [0] * 127)
+        self.assertEqual(long.ids, [0] * 128)
+
     def test_session_objects_and_input_order_are_preserved(self):
         first = card(("user", "Almonds"))
         second = card(("user", "Apricots"))

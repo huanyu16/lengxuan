@@ -19,6 +19,12 @@ def _check_files(directory: Path) -> None:
             raise ValueError(f"Unexpected {filename}. Check the pinned E5 model revision.")
 
 
+def _configure(tokenizer):
+    """Match the reference encoder's input shape and padding."""
+    tokenizer.enable_truncation(max_length=128)
+    tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
+
+
 class LocalE5:
     """Compute cosine similarities with the pinned multilingual-e5-small model."""
 
@@ -34,8 +40,7 @@ class LocalE5:
 
         self._np = np
         self._tokenizer = Tokenizer.from_file(str(directory / "tokenizer.json"))
-        self._tokenizer.enable_truncation(max_length=128)
-        self._tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
+        _configure(self._tokenizer)
         options = ort.SessionOptions()
         options.intra_op_num_threads = 5
         options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
