@@ -1,14 +1,34 @@
 # Lengxuan · 棱选
 
-[中文介绍](README.zh-CN.md) · [Quickstart](#try-it-in-a-minute) · [Reproduce the results](benchmarks/compare.md) · [Download](https://github.com/huanyu16/lengxuan/releases/latest)
+[中文介绍](README.zh-CN.md) · [Quickstart](#try-it-in-a-minute) · [Compare Mem0, Graphiti & Lengxuan](benchmarks/arena/README.md) · [Download](https://github.com/huanyu16/lengxuan/releases/latest)
 
 **Find the one conversation your AI would have left out.** Lengxuan is a local Python library and CLI that selects evidence from personal chat history before an AI answers. Plug it into an existing memory system or use the built-in retriever.
 
-On LongMemEval_S, **91 of 121 answers were correct and grounded, up from 78** with the same retriever. All 121 prompts got shorter. [See the comparison](#what-makes-us-proud).
+**Mem0 found both source messages. Neither made it into the prompt.** In one public test, the user asked how many fish they had across two tanks. The inventories were buried in chats about aquarium plants. Mem0 returned those turns at ranks 23 and 43. Filling the prompt in hit order left both out. With the same Mem0 results, we reopened the matching conversations and let Lengxuan choose the turns. The same model went from “insufficient” to **16 + 1 = 17 fish**, with both sources. Both histories used **exactly 4,082 tokens**. [Inspect case 103](benchmarks/arena/README.md#three-questions-to-inspect).
+
+## Mem0, Graphiti and Lengxuan under one budget
+
+We gave GPT-6.3 Astra high the same 121 English multi-session questions from LongMemEval_S. Every history had a **4,096-token ceiling** including roles, dates and JSON. A strict pass requires a correct answer, exact quotes and two votes confirming support.
+
+| What the reader got | Correct / 121 | Strict passes / 121 | All marked turns / 111 | Mean history tokens ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| [Graphiti 1.0.1](benchmarks/arena/graphiti.md) · episode BM25 | 69 | 64 (52.9%) | 63 | 4,085 |
+| [Mem0 OSS 2.2.1](benchmarks/arena/mem0.md) · raw turns | 79 | 69 (57.0%) | 69 | 4,088 |
+| **Lengxuan** · standalone | 96 | **87 (71.9%)** | **98** | 3,949 |
+| **Mem0 + parent sessions + Lengxuan** | **97** | **90 (74.4%)** | 97 | **3,947** |
+| Zep Cloud | Untested | — | — | — |
+
+**Why pick turns after search?** Lengxuan delivered all marked turns on 29 more questions than Mem0. **In 28 of those 29, Mem0 had already found every marked turn.** On 17 of those 28, the reader also went from a strict miss to a pass.
+
+**Where did we gain?** On the 46 questions with at least three reference conversations, standalone Lengxuan passed **30**, Mem0 passed **17** and Graphiti passed **14**. Across all 121, Lengxuan gained 22 passes and lost four against Mem0. The combined setup gained 22 and lost one. Its three-pass edge over standalone Lengxuan is inconclusive.
+
+We tested original turns with local open-source indexes. [Graphiti](https://github.com/getzep/graphiti) is Zep’s open-source engine. This row covers episode search only. The comparison excludes hosted memory services, fact extraction and graph traversal. The combined setup reads additional parent text. This is our own study on a development split. Ten questions lack complete turn annotations.
+
+[See the paired intervals, losses and protocol](benchmarks/arena/README.md) · [Audit every vote](benchmarks/arena/results.csv) · [Rebuild all 484 inputs](benchmarks/arena/README.md#rebuild-the-inputs-locally)
 
 ## The missing $600
 
-Someone asked how much they had raised across all their charity events. The five highest-ranked conversations covered a bike ride and a walk. The AI added them up correctly and still came up short.
+In our earlier top-five experiment, someone asked how much they had raised across all their charity events. The five highest-ranked conversations covered a bike ride and a walk. The AI added them up correctly and still came up short.
 
 The missing fundraiser was a yoga class for an animal shelter. The user had mentioned it in passing while asking about **zero-waste living**. That conversation ranked **tenth**.
 
@@ -27,9 +47,9 @@ We want a personal AI that needs fewer reminders the longer you work together. *
 - **Make the budget real.** Build a top-five comparison for the same question. Count the serialized history down to dates, roles and JSON punctuation. Trim whole turns until the new history fits that cost or a tighter limit you set.
 - **Keep the trail.** Filter by the question time and return the original wording, speaker and a separate receipt of source IDs. You can check what the agent saw before it made a recommendation.
 
-## What makes us proud
+## What changed with the same retriever?
 
-**More answers stood up to a source check, even though every one of the 121 prompts was shorter than its four-channel top-five counterpart.** In our English [LongMemEval_S](benchmarks/README.md) reader study, 15 questions improved and two regressed. Strict passes rose from **64.5% to 75.2%**.
+This earlier experiment used the cost of each question’s top-five history as the ceiling for the final trim. That allowed some histories to exceed 4,096 serialized tokens. **Every one of the 121 prompts got shorter than its four-channel top-five counterpart.** In our English [LongMemEval_S](benchmarks/README.md) reader study, 15 questions improved and two regressed. Strict passes rose from **64.5% to 75.2%**.
 
 | Context given to the same reader | Correct / 121 | Correct with supporting quotes / 121 | Mean prompt tokens ↓ |
 | --- | ---: | ---: | ---: |
