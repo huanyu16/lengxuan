@@ -2,6 +2,8 @@
 
 [replay.py](replay.py) runs retrieval and packing on the public [LongMemEval](https://github.com/xiaowu0162/LongMemEval) cleaned S split. It measures whether all annotated turns reach a reader and how many tokens the serialized history costs. It does not generate or grade answers.
 
+[Compare the two selectors](compare.md) · [Audit reader scores and citations](reader.md)
+
 ## Run locally
 
 Install the E5 extra from the repository root. Obtain the files below from the original publishers and keep them outside the checkout. The dataset, model weights and tokenizer files are separate downloads subject to their own terms.

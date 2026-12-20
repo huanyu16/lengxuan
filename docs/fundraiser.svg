@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 382" width="1120" height="382" role="img" aria-labelledby="title desc">
+<title id="title">The third fundraiser</title>
+<desc id="desc">The top five sessions yield $5,250. A $600 fundraiser in conversation rank 10 brings the answer to $5,850 while the prompt shrinks by 268 tokens.</desc>
+<defs>
+  <linearGradient id="paper" x2="1" y2=".5">
+    <stop stop-color="#101828"/><stop offset="1" stop-color="#111D32"/>
+  </linearGradient>
+  <linearGradient id="found">
+    <stop stop-color="#153C40"/><stop offset="1" stop-color="#122E37"/>
+  </linearGradient>
+  <pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="10" cy="10" r=".9" fill="#536987" opacity=".4"/>
+  </pattern>
+  <style>
+    text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+    .label{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono","PingFang SC","Microsoft YaHei",monospace}
+    .number{font-variant-numeric:tabular-nums}
+  </style>
+</defs>
+<rect width="1120" height="382" rx="20" fill="url(#paper)"/>
+<rect x="398" y="76" width="320" height="284" fill="url(#mesh)"/>
+<path d="M35 52 49 26h11L46 52zm18 0 14-26h10L63 52z" fill="#61E6C4"/>
+<path d="m71 52 9-17 9 17z" fill="#B8C9FE"/>
+<text x="101" y="48" text-anchor="start" font-size="26" font-weight="675" fill="#F1F6FF" class="" letter-spacing="0">Lengxuan</text>
+<text x="1080" y="46" text-anchor="end" font-size="17" font-weight="500" fill="#ACC0D9" class="label" letter-spacing="1">LongMemEval_S   /   CASE 107</text>
+<path d="M36 70H1084" stroke="#344563"/>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+  <path d="M449 125H519C552 125 551 162 587 162H679 M449 220H519C553 220 551 162 587 162" stroke="#9EB4F2"/>
+  <path d="M594 162C642 162 602 287 655 287H679" stroke="#9EB4F2"/>
+  <path d="M449 315H587C620 315 621 287 655 287H679" stroke="#69EBC8"/>
+</g>
+<circle cx="594" cy="162" r="7" stroke="#101828" stroke-width="4" fill="#B5C9FF"/>
+<circle cx="655" cy="287" r="7" stroke="#101828" stroke-width="4" fill="#69EBC8"/>
+<rect x="36" y="91" width="415" height="70" rx="11" fill="#1B2A42" stroke="#324663" stroke-width="1.5"/>
+<text x="57" y="133" text-anchor="start" font-size="21" font-weight="500" fill="#B2C8F5" class="label" letter-spacing="0">#01</text>
+<path d="M120 110v32" stroke="#324663" stroke-width="2"/>
+<text x="143" y="134" text-anchor="start" font-size="25" font-weight="550" fill="#F1F6FF" class="" letter-spacing="0">Bike ride</text>
+<text x="425" y="135" text-anchor="end" font-size="28" font-weight="650" fill="#F5F8FF" class="number" letter-spacing="-0.6">$5,000</text>
+<circle cx="451" cy="125" r="5" fill="#B5C9FF"/>
+<rect x="36" y="186" width="415" height="70" rx="11" fill="#1B2A42" stroke="#324663" stroke-width="1.5"/>
+<text x="57" y="228" text-anchor="start" font-size="21" font-weight="500" fill="#B2C8F5" class="label" letter-spacing="0">#03</text>
+<path d="M120 205v32" stroke="#324663" stroke-width="2"/>
+<text x="143" y="229" text-anchor="start" font-size="25" font-weight="550" fill="#F1F6FF" class="" letter-spacing="0">Walk</text>
+<text x="425" y="230" text-anchor="end" font-size="28" font-weight="650" fill="#F5F8FF" class="number" letter-spacing="-0.6">$250</text>
+<circle cx="451" cy="220" r="5" fill="#B5C9FF"/>
+<rect x="36" y="281" width="415" height="70" rx="11" fill="url(#found)" stroke="#338B80" stroke-width="1.5"/>
+<text x="57" y="323" text-anchor="start" font-size="21" font-weight="500" fill="#69EBC8" class="label" letter-spacing="0">#10</text>
+<path d="M120 300v32" stroke="#338B80" stroke-width="2"/>
+<text x="143" y="324" text-anchor="start" font-size="25" font-weight="550" fill="#F1F6FF" class="" letter-spacing="0">Yoga class</text>
+<text x="425" y="325" text-anchor="end" font-size="28" font-weight="650" fill="#69EBC8" class="number" letter-spacing="-0.6">$600</text>
+<circle cx="451" cy="315" r="5" fill="#69EBC8"/>
+<rect x="681" y="108" width="403" height="108" rx="12" fill="#1B2A42" stroke="#324663" stroke-width="1.5"/>
+<text x="704" y="143" text-anchor="start" font-size="17" font-weight="600" fill="#B2C8F5" class="label" letter-spacing="1.5">TOP FIVE</text>
+<text x="701" y="194" text-anchor="start" font-size="48" font-weight="675" fill="#F5F8FF" class="number" letter-spacing="-1">$5,250</text>
+<text x="1059" y="189" text-anchor="end" font-size="19" font-weight="500" fill="#D2DFF3" class="number" letter-spacing="0">4,683 tokens</text>
+<circle cx="681" cy="162" r="5" fill="#B5C9FF"/>
+<rect x="681" y="233" width="403" height="108" rx="12" fill="url(#found)" stroke="#338B80" stroke-width="1.5"/>
+<text x="704" y="268" text-anchor="start" font-size="17" font-weight="600" fill="#69EBC8" class="label" letter-spacing="1.5">LENGXUAN</text>
+<text x="701" y="319" text-anchor="start" font-size="48" font-weight="675" fill="#69EBC8" class="number" letter-spacing="-1">$5,850</text>
+<text x="1059" y="314" text-anchor="end" font-size="19" font-weight="500" fill="#D2DFF3" class="number" letter-spacing="0">4,415 tokens</text>
+<circle cx="681" cy="287" r="5" fill="#69EBC8"/>
+</svg>

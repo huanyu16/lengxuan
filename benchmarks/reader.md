@@ -22,3 +22,28 @@ The first two methods retain user turns first, then fill remaining space with re
 - Relative to the four-channel top-five baseline, the trimmed method gained 15 strict passes and lost two. It missed one baking event in one case. In a lodging comparison one grader did not accept the approximate amount. The trimmed variant was evaluated after examining the wider run. Its gain over that run includes changes in quotation quality and judgment uncertainty. It cannot establish that shortening context improves reasoning in general.
 
 This benchmark measures English assistant behavior on a previously inspected dataset. It provides no evidence that a real person changed a decision, that a retrieved instruction remains authorized, or that these scores transfer to another language or reader.
+
+## Eight answers that used new evidence
+
+We inspected all 15 questions that changed from a strict miss to a strict pass. Eight also changed from incomplete to complete marked coverage. In each of those eight, at least one verbatim quote in the archived answer came from a newly delivered, marked turn outside the top five. For example, the yoga fundraiser appears in the third quotation for question 107.
+
+| Question index | New session rank | Source position | Quote number in the answer |
+| ---: | ---: | --- | ---: |
+| 72 | 6 | `s40t0` | 5 |
+| 81 | 6 | `s29t0` | 4 |
+| 99 | 6 | `s6t0` | 3 |
+| 107 | 10 | `s41t0` | 3 |
+| 110 | 15 | `s13t0` | 3 |
+| 114 | 7 | `s20t0` | 3 |
+| 119 | 6 | `s11t0` | 2 |
+| 208 | 6 | `s10t0` | 2 |
+
+Use the [same public files](README.md) as the paired replay. The question, session and turn positions start at zero. Quote numbers and session ranks start at one.
+
+```sh
+python benchmarks/citations.py --data ../inputs/longmemeval_s_cleaned.json --e5 ../inputs/e5
+```
+
+The script replays both selectors on all 15 gains. It identifies the eight coverage changes and checks each [archived fingerprint](citations.csv) against the delivered text. Each range starts at a zero-based Unicode character offset and ends just before the end offset. The SHA-256 value covers the selected substring encoded as UTF-8. Each substring must match exactly one delivered turn.
+
+This check verifies that the spans recorded during the answer audit exist in the newly delivered evidence. It relies on the saved fingerprints and votes. It cannot reconstruct the original model responses or establish that removing one quote would independently change an answer.
